@@ -23,7 +23,11 @@ import {
   UserOutlined,
   BellOutlined,
   HomeOutlined,
-  GiftOutlined
+  GiftOutlined,
+  HeartOutlined,
+  BookOutlined,
+  ProfileOutlined,
+  LockOutlined
 } from '@ant-design/icons';
 import Link from 'next/link';
 import Logo from '../shared/Logo';
@@ -31,9 +35,12 @@ import type { MenuProps } from 'antd';
 import { usePathname } from 'next/navigation';
 import ChildrenInterface from '@/interface/children.interface';
 
+import { useRouter } from "next/navigation";
+
 const { Sider, Header, Content } = Layout;
 
 const AdminLayout: FC<ChildrenInterface> = ({ children }) => {
+  const router = useRouter();
   const pathname = usePathname();
   const [collapsed, setCollapsed] = useState(false);
 
@@ -47,15 +54,17 @@ const AdminLayout: FC<ChildrenInterface> = ({ children }) => {
     { icon: < GiftOutlined  />, label: <Link href="/admin/coupons">Coupon & Rewards</Link>, key: 'coupon' },
     { icon: <DollarOutlined />, label: <Link href="/admin/payments">Payments</Link>, key: 'payments' },
     { icon: <BarChartOutlined />, label: <Link href="/admin/reports">Reports</Link>, key: 'reports' },
-    { icon: <SettingOutlined />, label: <Link href="/admin/settings">Settings</Link>, key: 'settings' },
+    // { icon: <SettingOutlined />, label: <Link href="/admin/settings">Settings</Link>, key: 'settings' },
   ];
 
-  const accountMenuItems: MenuProps['items'] = [
-    { icon: <UserOutlined />, key: 'profile', label: 'My Profile' },
-    { icon: <SettingOutlined />, key: 'settings', label: 'Settings' },
-    { type: 'divider' },
-    { icon: <LogoutOutlined />, key: 'logout', label: 'Logout', danger: true },
-  ];
+  // const accountMenuItems: MenuProps['items'] = [
+  //   { icon: <UserOutlined />, key: 'profile', label: 'Shreya Ojha' },
+
+  
+  //   { icon: <SettingOutlined />, key: 'settings', label: 'Settings' },
+ 
+  //   { icon: <LogoutOutlined />, key: 'logout', label: 'Logout', danger: true },
+  // ];
 
   const getBreadcrumbs = (path: string) => {
     const paths = path.split('/').filter(Boolean);
@@ -64,6 +73,9 @@ const AdminLayout: FC<ChildrenInterface> = ({ children }) => {
       href: '/' + paths.slice(0, index + 1).join('/'),
     }));
   };
+ const goToLegalPage = () => {
+  router.push("/admin/legalPages");
+};
 
   const sidebarWidth = collapsed ? 80 : 250;
 
@@ -112,22 +124,30 @@ const AdminLayout: FC<ChildrenInterface> = ({ children }) => {
       >
         {/* FIXED HEADER */}
         <Header 
-          className="bg-white border-b border-gray-100 px-6 flex justify-between items-center h-16 sticky top-0 z-[1000]"
+          className="!bg-white border-b border-gray-100 px-6 flex justify-between items-center h-16 sticky top-0 z-[1000]"
         >
           <div className="flex items-center gap-4">
-            <Button
+               {/* <Button
               type="text"
               onClick={toggleSidebar}
-              icon={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
-              className="text-lg hover:!bg-gray-100 rounded-lg"
+              icon={collapsed ? <MenuUnfoldOutlined style={{ fontSize: 18 }} /> : <MenuFoldOutlined  style={{ fontSize: 18 }}/>}
+              className="text-xl hover:!bg-gray-100 rounded-lg"
             />
-            <div className="hidden md:block">
-               <Breadcrumb items={getBreadcrumbs(pathname)} className="text-xs opacity-60" />
-            </div>
+                <Button 
+                type="text"
+                className="text-2xl"
+                 icon={<HeartOutlined style={{ fontSize: 16 }} />} />
+            <Button 
+            type="text"
+              className="text-xl"
+             icon={<ShoppingCartOutlined style={{fontSize: 18 }} />} /> */}
+          
+         
+        
           </div>
 
           <div className="flex items-center gap-6">
-            <Button type="text" icon={<BellOutlined className="text-lg text-gray-500" />} />
+            {/* <Button type="text" icon={<BellOutlined className="text-lg text-gray-500" />} />
             <Dropdown menu={{ items: accountMenuItems }} trigger={["click"]} placement="bottomRight">
               <div className="flex items-center gap-3 cursor-pointer p-1 hover:bg-gray-50 rounded-full transition-all">
                 <div className="text-right hidden sm:block">
@@ -140,9 +160,108 @@ const AdminLayout: FC<ChildrenInterface> = ({ children }) => {
                   className="bg-orange-100 border border-orange-200"
                 />
               </div>
-            </Dropdown>
+            </Dropdown> */}
+             <Button
+              type="text"
+              onClick={toggleSidebar}
+              icon={collapsed ? <MenuUnfoldOutlined style={{ fontSize: 19 }} /> : <MenuFoldOutlined  style={{ fontSize: 19 }}/>}
+              className="text-xl hover:!bg-gray-100 rounded-lg"
+            />
+                <Button 
+                type="text"
+                className="text-2xl"
+                 icon={<HeartOutlined style={{ fontSize: 19 }} />} />
+            <Button 
+            type="text"
+              className="text-xl"
+             icon={<ShoppingCartOutlined style={{fontSize: 19 }} />} />
+               <Button type="text" icon={<BellOutlined style={{fontSize: 19 }} />} />
+
+<Dropdown
+  trigger={["click"]}
+  placement="bottomRight"
+  dropdownRender={() => (
+    <div className="w-72 bg-white rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.1)] border border-gray-100 overflow-hidden mt-2">
+      
+      {/* 1. PROFILE SECTION (As per Image) */}
+      <div className="flex items-center gap-3 p-5">
+       <Avatar
+  size={50}
+  src="http://googleusercontent.com/image_collection/image_retrieval/4750184486008387528_0"
+  className="border-2 border-pink-100 shadow-sm"
+/>
+        <div className="flex flex-col">
+          <p className="font-bold text-[15px] text-gray-800 leading-tight">Shreya Ojha</p>
+          <p className="text-sm text-gray-400 font-medium">shreya@example.com</p>
+        </div>
+      </div>
+
+      {/* 2. THEME SWITCHER (As per Image - Rounded Box style) */}
+      <div className="px-4 pb-4">
+        <div className="flex bg-[#F6F6F7] p-1 rounded-xl justify-between border border-gray-100">
+          <button className="flex-1 flex items-center justify-center py-2 bg-white rounded-lg shadow-sm text-purple-600 border border-gray-100">
+            ☀️
+          </button>
+          <button className="flex-1 flex items-center justify-center py-2 text-gray-400 hover:text-gray-600 transition-all">
+            🌙
+          </button>
+         
+        </div>
+      </div>
+
+      <div className="h-[1px] bg-gray-50 mx-4"></div>
+
+      {/* 3. MENU ITEMS (As per Image - Clean with Icons) */}
+      <div className="p-2">
+        <div className="flex items-center gap-3 px-4 py-3 text-gray-600 hover:bg-gray-50 rounded-xl cursor-pointer transition-all group">
+          <UserOutlined className="text-lg opacity-60 group-hover:opacity-100" />
+          <span className="font-medium text-[14px]">View Profile</span>
+        </div>
+
+        <div className="flex items-center gap-3 px-4 py-3 text-gray-600 hover:bg-gray-50 rounded-xl cursor-pointer transition-all group">
+          <ShoppingCartOutlined className="text-lg opacity-60 group-hover:opacity-100" />
+          <span className="font-medium text-[14px]">Store</span>
+        </div>
+
+        <div 
+        onClick={goToLegalPage}
+        className="flex items-center gap-3 px-4 py-3 text-gray-600 hover:bg-gray-50 rounded-xl cursor-pointer transition-all group">
+          <LockOutlined className="text-lg opacity-60 group-hover:opacity-100" />
+          <span className="font-medium text-[14px]">Privacy Policy</span>
+        </div>
+
+        <div className="flex items-center gap-3 px-4 py-3 text-gray-600 hover:bg-gray-50 rounded-xl cursor-pointer transition-all group">
+          <SettingOutlined className="text-lg opacity-60 group-hover:opacity-100" />
+          <span className="font-medium text-[14px]">Settings</span>
+        </div>
+
+        <div className="h-[1px] bg-gray-50 mx-2 my-2"></div>
+
+        <div className="flex items-center gap-3 px-4 py-3 text-red-500 hover:bg-red-50 rounded-xl cursor-pointer transition-all font-semibold group">
+          <LogoutOutlined className="text-lg" />
+          <span className="text-[14px]">Log Out</span>
+        </div>
+      </div>
+    </div>
+  )}
+>
+  <div className="cursor-pointer hover:opacity-80 transition-opacity">
+<Avatar
+  size={22}
+  // src="/images/logo/profile.svg"
+  src="/images/logo/profile2.png"
+  className=" text-orange-600 border-2 border-white  "
+/>
+  </div>
+</Dropdown>
+
+
           </div>
+           
         </Header>
+           <div className="hidden md:block">
+               <Breadcrumb items={getBreadcrumbs(pathname)} className="text-xs opacity-60" />
+            </div>
 
         {/* SCROLLABLE BODY */}
         <Content className="p-6 md:p-8 bg-[#fbfbfb]">

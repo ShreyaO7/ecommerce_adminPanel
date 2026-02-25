@@ -154,11 +154,11 @@ const Products = () => {
                 </div>
 
                 {/* Buttons */}
-                <div className="flex gap-2 mt-4">
+                <div className="flex gap-1 mt-4">
                   <button className="flex-1 bg-green-600 text-white py-2  px-2 rounded-xl text-sm font-semibold hover:bg-green-700 transition">
                     Add to Cart
                   </button>
-                  <button className="flex-1 border border-green-600 text-green-600 py-2  rounded-xl text-sm font-semibold hover:bg-green-50 transition">
+                  <button className="flex-1 border border-green-600 text-green-600  rounded-xl text-sm font-semibold hover:bg-green-50 transition">
                     View
                   </button>
                 </div>
