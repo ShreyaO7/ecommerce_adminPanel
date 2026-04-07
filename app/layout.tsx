@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { AntdRegistry } from '@ant-design/nextjs-registry';
+import { ThemeProvider } from "@/components/ThemeProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -24,12 +25,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+  // suppressHydrationWarning yahan zaroori hai
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        
-              <AntdRegistry>{children}</AntdRegistry>
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
+              <AntdRegistry>
+                {children}
+              </AntdRegistry>
+              </ThemeProvider>
+              
       </body>
     </html>
   );

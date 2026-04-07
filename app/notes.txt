@@ -1,0 +1,26 @@
+Enterprizes for prouction level PJ
+
+1.queue system- for sending lakhs for notifications
+2.for scalibility--->  docker container k through deployment maintain hoga
+3.S3 for file upload
+4.caching 
+5.auto scaling---> taaki traffic badhne pr server automatic generate ho aur traffic kam hone pr server automatic destroy ho jaye
+these points will be studying in ch-117 or after that
+
+-----------------------
+multiple cheez scalable krni h toh ye 3 concepts use krte h:
+1.rate limiting
+2.caching 
+3.debouncing- delay || setTimeout() || kuch samay k baad koi action perform hoga
+4.Throttling- setInterval() || aisa kaam joh continously kuch time period pe koi action repeat hota rahga h 
+4.searching k liye hum title, description,keywords field  pe saerching lgate h  
+(jitna bda Enterprize hoga uska search engine utna hi strong hoga they keep keyword for a single product like 600-700 so that searching could perform enhancely)
+so thses are the tools we use for keywords:
+1.semrush
+2. href
+3. google keyword planner
+
+
+
+-------------------------------
+SEO: for seo developer sirf 30% hi perform krta h seo baaki ka digital marketing k through hota h 

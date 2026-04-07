@@ -1,16 +1,42 @@
 @import "tailwindcss";
 
-.body {
-  margin: auto;
-  padding: auto;
+/* 1. Tailwind ko dark mode trigger batayein */
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary-blue: #2874f0;
+  --color-accent-orange: #ff7a00;
 }
+
+/* Default Variables */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+/* Dark Mode Variables */
+/* Next-themes <html> tag par 'dark' class lagata hai, isliye ye aise hi rahega */
+.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+}
+
+/* YAHAN CHANGE HAI: .body ki jagah direct body likhein */
+body {
+  background-color: var(--background) !important;
+  color: var(--foreground) !important;
+  margin: 0; /* auto se behtar 0 hai body ke liye */
+  padding: 0;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
 .custom-header {
   height: 100px !important;
-  theme:dark !important;
   display: flex;
   align-items: center;
+  /* theme:dark !important; <--- Isse hata dein, ye valid CSS nahi hai */
 }
 
 .header-img {
- border-radius: 50% ;
+ border-radius: 50%;
 }

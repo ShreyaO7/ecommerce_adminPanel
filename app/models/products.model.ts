@@ -2,27 +2,30 @@ import { model, Schema, models } from "mongoose";
 
 
 const productSchema= new Schema({
-productName:{
+title:{
   type: String,
   required: true,
 
 },
-productDescription:{
+description:{
   type: String,
-  required: true,
- 
 },
-productPrice:{
+
+price:{
   type: Number,
   required: true,
  
 },
+quantity:{
+  type: Number,
+  required: true,
+},
 discount:{
     type: Number,
-    required: true,
+   
 },
 
-Image:{
+image:{
   type: String,
   required: true,
    
@@ -35,8 +38,7 @@ slug:{
   timestamps: true
 });
  productSchema.pre('save', function () {  // don't mix async with next()
-  this.slug = this.productName
-    .trim()
+  this.slug = this.title
     .toLowerCase()
     .replace(/\s+/g, '-');
 });

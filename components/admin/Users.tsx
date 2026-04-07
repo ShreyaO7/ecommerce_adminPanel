@@ -6,7 +6,7 @@ import {Card, Skeleton} from 'antd'
 const Users = () => {
   return (
   <div className='grid grid-cols-4 gap-8'>
-    <Skeleton active className='col-span-4' />
+    {/* <Skeleton active className='col-span-4' /> */}
 {
     Array(16).fill(0).map((item,index)=>(
         <Card key={index} hoverable >

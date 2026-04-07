@@ -12,7 +12,7 @@ import {
 } from '@ant-design/icons';
 
 const Dashboard = () => {
-  // 1. Chart Data (Image ke mutabiq)
+
   const balanceData = [
     { month: 'Jan', value: 25, type: 'Income' }, { month: 'Jan', value: 12, type: 'Expense' },
     { month: 'Feb', value: 40, type: 'Income' }, { month: 'Feb', value: 40, type: 'Expense' },
@@ -20,37 +20,24 @@ const Dashboard = () => {
     { month: 'Apr', value: 42, type: 'Income' }, { month: 'Apr', value: 40, type: 'Expense' },
     { month: 'May', value: 20, type: 'Income' }, { month: 'May', value: 10, type: 'Expense' },
     { month: 'Jun', value: 48, type: 'Income' }, { month: 'Jun', value: 50, type: 'Expense' },
-    { month: 'Jul', value: 38, type: 'Income' }, { month: 'Jul', value: 38, type: 'Expense' },
-    { month: 'Aug', value: 24, type: 'Income' }, { month: 'Aug', value: 12, type: 'Expense' },
-    { month: 'Sep', value: 40, type: 'Income' }, { month: 'Sep', value: 38, type: 'Expense' },
-    { month: 'Oct', value: 15, type: 'Income' }, { month: 'Oct', value: 8, type: 'Expense' },
   ];
-  // 2. Chart Configuration
+
   const chartConfig = {
     data: balanceData,
     isStack: true,
     xField: 'month',
     yField: 'value',
     seriesField: 'type',
-    color: ['#3a8a64', '#e5e7eb'], // Dark Green and Light Grey
-    columnStyle: {
-      radius: [4, 4, 0, 0],
-    },
-    legend: {
-      position: 'top-right',
-      marker: { symbol: 'square' }
-    },
-    yAxis: {
-      grid: { line: { style: { stroke: '#eee', lineDash: [4, 5] } } }
-    }
+    color: ['#0d3b66', '#e5e7eb'], // Blue Trust + Soft Grey
+    columnStyle: { radius: [6, 6, 0, 0] },
+    legend: { position: 'top-right' },
   };
-    
-  // Order Table Data
+
   const columns = [
     {
       title: 'ORDER ID',
       dataIndex: 'id',
-      render: (text) => <span className="font-bold text-gray-700">{text}</span>,
+      render: (text) => <span className="font-bold text-[#0d3b66]">{text}</span>,
     },
     {
       title: 'CUSTOMER',
@@ -60,7 +47,10 @@ const Dashboard = () => {
       title: 'STATUS',
       dataIndex: 'status',
       render: (status) => (
-        <Tag color={status === 'Completed' ? 'green' : 'orange'} className="rounded-full px-4 border-none font-medium">
+        <Tag 
+          color={status === 'Completed' ? 'blue' : 'orange'} 
+          className="rounded-full px-4 border-none font-medium"
+        >
           {status}
         </Tag>
       ),
@@ -68,7 +58,7 @@ const Dashboard = () => {
     {
       title: 'TOTAL',
       dataIndex: 'total',
-      className: 'font-semibold',
+      className: 'font-semibold text-[#ff7a00]',
     },
   ];
 
@@ -80,74 +70,95 @@ const Dashboard = () => {
 
   return (
     <div className="animate-in fade-in duration-500">
-      {/* 1. WELCOME SECTION */}
+
+      {/* HEADER */}
       <div className="mb-8">
-        <h2 className="text-3xl font-black text-gray-900 tracking-tight">Overview</h2>
-        <p className="text-gray-500">Welcome back, Shreya! Here's what's happening with your store today.</p>
+        <h2 className="text-3xl font-black text-[#0d3b66] tracking-tight">
+          Overview
+        </h2>
+        <p className="text-gray-500">
+          Welcome back, Shreya! Here's what's happening with your store today.
+        </p>
       </div>
 
-      {/* 2. TOP ANALYTICS CARDS */}
+      {/* ANALYTICS CARDS */}
       <Row gutter={[24, 24]} className="mb-8">
+
+        {/* Revenue */}
         <Col xs={24} sm={12} lg={6}>
-          <Card className="rounded-3xl border-none shadow-sm hover:shadow-md transition-all bg-gradient-to-br from-orange-500 to-orange-600">
+          <Card className="rounded-3xl border-none shadow-sm bg-[#0d3b66] hover:shadow-md transition-all">
             <Statistic
-              title={<span className="text-orange-100 opacity-90 font-medium">Total Revenue</span>}
+              title={<span className="text-gray-400 text-md font-medium">Total Revenue</span>}
               value={842500}
               prefix={<DollarOutlined />}
               valueStyle={{ color: '#fff', fontWeight: '900' }}
             />
-            <div className="mt-2 text-orange-100 text-xs flex items-center gap-1">
-              <ArrowUpOutlined /> 14.5% <span className="opacity-60">vs last month</span>
+            <div className="mt-2 text-[#0d3b66] text-md flex items-center gap-1">
+              <ArrowUpOutlined /> 14.5% <span className="opacity-60 text-[#0d3b66]!">vs last month</span>
             </div>
           </Card>
         </Col>
 
+        {/* Orders */}
         <Col xs={24} sm={12} lg={6}>
-          <Card className="rounded-3xl border-none shadow-sm hover:shadow-md transition-all">
+          <Card className="rounded-3xl border border-gray-100 shadow-sm hover:shadow-md transition-all">
             <Statistic
               title={<span className="text-gray-400 font-medium">Orders</span>}
               value={128}
-              prefix={<ShoppingOutlined className="text-blue-500" />}
-              valueStyle={{ color: '#1f2937', fontWeight: '900' }}
+              prefix={<ShoppingOutlined className="text-[#0d3b66]" />}
+              valueStyle={{ color: '#1b263b', fontWeight: '900' }}
             />
-            <Progress percent={70} size="small" strokeColor="#3b82f6" showInfo={false} className="mt-2" />
+            <Progress percent={70} size="small" strokeColor="#0d3b66" showInfo={false} className="mt-2" />
           </Card>
         </Col>
 
+        {/* Visitors */}
         <Col xs={24} sm={12} lg={6}>
-          <Card className="rounded-3xl border-none shadow-sm hover:shadow-md transition-all">
+          <Card className="rounded-3xl border border-gray-100 shadow-sm hover:shadow-md transition-all">
             <Statistic
               title={<span className="text-gray-400 font-medium">Visitors</span>}
               value={15400}
-              prefix={<UserOutlined className="text-purple-500" />}
-              valueStyle={{ color: '#1f2937', fontWeight: '900' }}
+              prefix={<UserOutlined className="text-[#ff7a00]" />}
+              valueStyle={{ color: '#1b263b', fontWeight: '900' }}
             />
-            <div className="mt-2 text-green-500 text-xs font-bold">+2.4k today</div>
+            <div className="mt-2 text-[#ff7a00] text-xs font-bold">
+              +2.4k today
+            </div>
           </Card>
         </Col>
 
+        {/* Performance */}
         <Col xs={24} sm={12} lg={6}>
-          <Card className="rounded-3xl border-none shadow-sm hover:shadow-md transition-all bg-indigo-900">
+          <Card className="rounded-3xl border-none shadow-sm bg-[#fff3e6] hover:shadow-md transition-all">
             <Statistic
-              title={<span className="text-indigo-200 font-medium">Store Performance</span>}
+              title={<span className="text-[#ff7a00] font-medium">Store Performance</span>}
               value={98.2}
               suffix="%"
-              prefix={<ThunderboltOutlined className="text-yellow-400" />}
-              valueStyle={{ color: '#fff', fontWeight: '900' }}
+              prefix={<ThunderboltOutlined className="text-[#ff7a00]" />}
+              valueStyle={{ color: '#ff7a00', fontWeight: '900' }}
             />
-            <p className="text-indigo-300 text-[10px] mt-2 italic">Excellent condition</p>
+            <p className="text-xs mt-2 text-gray-500 italic">
+              Excellent condition
+            </p>
           </Card>
         </Col>
+
       </Row>
 
-      {/* 3. RECENT ORDERS & SUMMARY */}
+      {/* RECENT ORDERS + TARGET */}
       <Row gutter={[24, 24]}>
+
         <Col xs={24} lg={16}>
           <div className="bg-white p-1 rounded-3xl border border-gray-100 shadow-sm overflow-hidden">
-            <div className="px-6 py-4 flex justify-between items-center border-b border-gray-50">
-              <h3 className="text-lg font-bold text-gray-800">Recent Orders</h3>
-              <Button type="link" className="text-orange-500 font-bold">View All</Button>
+            <div className="px-6 py-4 flex justify-between items-center border-b border-gray-100">
+              <h3 className="text-lg font-bold text-[#0d3b66]">
+                Recent Orders
+              </h3>
+              <Button type="link" className="text-[#ff7a00] font-bold">
+                View All
+              </Button>
             </div>
+
             <Table 
               columns={columns} 
               dataSource={orderData} 
@@ -158,44 +169,55 @@ const Dashboard = () => {
         </Col>
 
         <Col xs={24} lg={8}>
-          <Card title="Sales Target" className="rounded-3xl border-gray-100 shadow-sm h-full">
+          <Card 
+            title={<span className="text-[#0d3b66] font-bold">Sales Target</span>} 
+            className="rounded-3xl border-gray-100 shadow-sm h-full"
+          >
             <div className="flex flex-col items-center justify-center py-4">
               <Progress 
                 type="dashboard" 
                 percent={75} 
-                strokeColor="#f97316" 
+                strokeColor="#ff7a00"
                 strokeWidth={10}
                 gapDegree={30}
               />
               <div className="text-center mt-4">
                 <p className="text-gray-400 text-sm">Monthly Goal</p>
-                <h4 className="text-xl font-bold text-gray-800">₹7,50,000 / ₹10,00,000</h4>
+                <h4 className="text-xl font-bold text-[#0d3b66]">
+                  ₹7,50,000 / ₹10,00,000
+                </h4>
               </div>
             </div>
           </Card>
         </Col>
+
       </Row>
-      {/* BALANCE STATISTICS CHART (New Row 3) */}
-      <Row gutter={[24, 24]}>
+
+      {/* BALANCE CHART */}
+      <Row gutter={[24, 24]} className="mt-8">
         <Col span={24}>
-          <Card className="rounded-3xl border-none shadow-sm overflow-hidden">
+          <Card className="rounded-3xl border border-gray-100 shadow-sm overflow-hidden">
             <div className="flex justify-between items-start mb-6">
               <div>
-                <h3 className="text-xl font-bold text-gray-800">Balance Statistics</h3>
+                <h3 className="text-xl font-bold text-[#0d3b66]">
+                  Balance Statistics
+                </h3>
                 <p className="text-gray-400 text-sm mt-1">
-                  <span className="text-green-600 font-semibold">(+43% Income | +12% Expense)</span> than last year
+                  <span className="text-[#ff7a00] font-semibold">
+                    (+43% Income | +12% Expense)
+                  </span> than last year
                 </p>
               </div>
               <Select defaultValue="Year" style={{ width: 100 }} className="rounded-lg" />
             </div>
-            
+
             <div style={{ height: 350 }}>
               <Column {...chartConfig} />
             </div>
           </Card>
         </Col>
       </Row>
-    
+
     </div>
   );
 };

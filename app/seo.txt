@@ -1,0 +1,5 @@
+jaha SEO ni chahiye=> fetch that on client machine i.e browser - BY useSWR/useEffect
+jaha SEO chahiye=> wha data server pe fetch krte h- BY fetch() aur seo k liye server pe cache hone chahiye
+aur fetch( ) method me by default cache hota h data  
+Aur jb bhi server pe data fetch karna hota h toh app folder k andr likhte h aur joh 
+data client machine pe execute krna h usse components folder me likhte h 
