@@ -83,7 +83,7 @@ const UserLogin = () => {
 </div>
 
                 <button
-             
+               onClick={() => router.push('/auth/verify-otp')}
                   className="w-full py-3.5 bg-orange-500 hover:bg-blue-500 disabled:bg-orange-300 dark:disabled:bg-zinc-700 text-white font-bold rounded-sm shadow-md transition-all active:scale-[0.98]"
                 >
                   CONTINUE
@@ -109,3 +109,4 @@ const UserLogin = () => {
 };
 
 export default UserLogin;
+

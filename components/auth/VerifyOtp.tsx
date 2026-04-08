@@ -114,6 +114,7 @@ const OtpVerification = () => {
               type="submit"
             //   disabled={otp.some(d => d === '') || status === 'verifying'}
               className="w-full py-4 bg-blue-500 hover:bg-orange-500 disabled:bg-zinc-200 dark:disabled:bg-zinc-700 text-white font-black uppercase tracking-widest shadow-lg transition-all flex items-center justify-center gap-3"
+              onClick={()=>router.push('/user/home')}
             >
               Verify OTP
             </button>

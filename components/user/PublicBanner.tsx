@@ -19,18 +19,18 @@ const PublicBanner: React.FC = () => {
   // Maine yahan direct reliable placeholder links dale hain jo load honge hi honge
   // Aap baad mein inki jagah apni images /public folder mein rakh kar path change kar dena
   const bannerImages = [
-    "https://img.freepik.com/free-vector/horizontal-sale-banner-template_23-2148897328.jpg",
-    "https://img.freepik.com/free-vector/flat-sale-banner-with-photo-template_23-2149026954.jpg",
-    "https://img.freepik.com/free-vector/shopping-day-sale-banner-template_23-2148671031.jpg"
+    "https://assets.myntassets.com/f_webp,w_490,c_limit,fl_progressive,dpr_2.0/assets/images/2026/MARCH/31/L0Uvk2wM_e8ea79ec55b4485694c412e2d064babc.png",
+    "https://images-eu.ssl-images-amazon.com/images/G/31/img23/shrey/primehero/Live_PC_Hero_Lifestyle_3000x1200-tash-join._CB782725831_.jpg",
+    "https://images-eu.ssl-images-amazon.com/images/G/31/img21/APAY/MAYART/travel/Flight_PC-Hero-Template_GW-VX_3000x1200._CB795825459_.jpg"
   ];
 
   return (
-    <div className="relative z-0 w-full bg-[#f1f3f6] py-3 dark:bg-zinc-900 text-black dark:text-white">
+    <div className="relative z-0 w-full bg-[#f1f3f6]  dark:bg-zinc-900 text-black dark:text-white">
       <div className="relative group mx-4 shadow-sm">
         <Carousel 
-          autoplay 
+          autoplay={false}
           draggable
-          speed={300}
+       
           dots={{ className: "flipkart-dots" }}
           arrows
           prevArrow={<CustomArrow type="prev" />}
@@ -38,11 +38,12 @@ const PublicBanner: React.FC = () => {
         >
           {bannerImages.map((img, index) => (
             <div key={index} className="outline-none">
-              <div className="h-[220px] md:h-[300px] lg:h-[340px] w-full bg-gray-200">
+              {/* <div className="h-[220px] md:h-[300px] lg:h-[340px] w-full bg-gray-200"> */}
+         <div className="w-100vh aspect-16/5">
                 <img 
                   src={img} 
                   alt={`Promotion ${index}`} 
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain"
                   // Error handling agar image load na ho
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;

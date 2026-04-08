@@ -51,7 +51,7 @@ const productList = data?.products || data || [];
         <h2 className="text-xl font-bold text-gray-800 dark:text-white flex items-center gap-2">
           Trending Now <span className="h-2 w-2 rounded-full bg-[#ff7a00] animate-pulse"></span>
         </h2>
-        <button className="bg-[#2874f0] text-white px-4 py-1.5 text-sm font-bold rounded shadow-sm hover:bg-blue-600"
+        <button className="bg-blue-500 text-white px-3.5 py-1.5  font-bold rounded shadow-sm hover:bg-blue-600"
         
           onClick={() => router.push('/user/view-all-products')}>
           VIEW ALL

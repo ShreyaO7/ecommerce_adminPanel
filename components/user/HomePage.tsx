@@ -23,7 +23,7 @@ export default function HomePage({ products }: any) {
       
       {/* 4. Dusra Banner ya Footer */}
       <div className="px-12 py-10">
-         <div className="bg-[#ff7a00] h-32 rounded-xl flex items-center justify-center text-white text-2xl font-black italic">
+         <div className="bg-blue-500 h-32 rounded-xl flex items-center justify-center text-white text-2xl font-black italic">
             SPECIAL WEEKEND OFFER - SHOP NOW!
          </div>
       </div>
