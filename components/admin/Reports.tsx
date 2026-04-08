@@ -65,7 +65,7 @@ const CouponsSection = () => {
       title: 'COUPON CODE',
       dataIndex: 'code',
       key: 'code',
-      render: (text) => (
+      render: (text: string) => (
         <span className="font-mono font-bold text-blue-600 bg-blue-50 px-3 py-1 rounded-lg border border-dashed border-blue-200">
           {text}
         </span>
@@ -75,7 +75,7 @@ const CouponsSection = () => {
       title: 'DISCOUNT',
       dataIndex: 'value',
       key: 'value',
-      render: (val, record) => (
+      render: (val: string, record: { key: string; code: string; type: string; value: string; minOrder: string; usage: string; status: string; expiry: string }) => (
         <div>
           <span className="font-bold text-gray-800">{val}</span>
           <p className="text-[10px] text-gray-400">{record.type}</p>
@@ -96,7 +96,7 @@ const CouponsSection = () => {
       title: 'EXPIRY DATE',
       dataIndex: 'expiry',
       key: 'expiry',
-      render: (date) => (
+      render: (date: string) => (
         <Space className="text-gray-500">
           <ClockCircleOutlined className="text-xs" />
           {date}
@@ -107,7 +107,7 @@ const CouponsSection = () => {
       title: 'STATUS',
       dataIndex: 'status',
       key: 'status',
-      render: (status) => (
+      render: (status: string) => (
         <Tag color={status === 'Active' ? 'green' : 'red'} className="rounded-full px-3 border-none font-medium">
           {status.toUpperCase()}
         </Tag>

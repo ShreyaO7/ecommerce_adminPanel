@@ -258,7 +258,7 @@ const handleEdit = async (item: any) => {
                     <EyeFilled />
                     </button> */}
                     <button
-  onClick={() => router.push(`/products/${item._id}`)}
+  onClick={() => router.push(`/admin/productDetails/${item._id}`)}
   className="px-3 py-1 text-sm bg-[#e7f1ff] text-[#0d3b66] rounded-md"
 >
   <EyeFilled />

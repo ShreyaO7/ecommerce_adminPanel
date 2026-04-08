@@ -1,12 +1,10 @@
 import Slug from "@/components/user/products/Slug"
 
-// Next.js 15+ ke liye async function aur Promise use karein
-const slugRouter = async ({ params }: { params: Promise<{ slug: string }> }) => {
-  const resolvedParams = await params; // Wait for params
-  
+const slugRouter = async ({ params }: { params: Promise<{ id: string }> }) => {
+  const resolvedParams = await params;
+
   return (
-    // Slug component ko params pass karein
-    <Slug params={{ slug: resolvedParams.slug }} />
+    <Slug params={{ id: resolvedParams.id }} />
   )
 }
 

@@ -1,13 +1,19 @@
+'use client'
 
-import { Button } from 'antd'
-const ProductDetails = ({ params }: { params: { id: string }}) => {
-  const { id } = params;
+import { Skeleton, Result } from 'antd'
+import useSWR from 'swr'
+import fetcher from '@/app/lib/fetcher'
+import priceCalculate from '@/app/lib/price-calculate'
 
-    //   const finalPrice =
-    // item.price - (item.price * item.discount) / 100
+const ProductDetails = ({ id }: { id: string }) => {
+  const { data: product, error, isLoading } = useSWR(`/api/user/product/${id}`, fetcher)
+
+  if (isLoading) return <Skeleton active />
+  if (error || !product) return <Result status="warning" title="Product not found" />
+
+  const finalPrice = priceCalculate(product.price, product.discount)
+
   return (
-<>
- 
     <div className="p-6 bg-[#f8f9fa] min-h-screen">
 
       {/* Header */}
@@ -15,40 +21,28 @@ const ProductDetails = ({ params }: { params: { id: string }}) => {
         <h1 className="text-2xl font-bold text-[#0d3b66]">
           Product Details
         </h1>
-
-        {/* <div className="flex gap-3">
-          <button className="bg-[#ff7a00] text-white px-4 py-2 rounded-lg">
-            <EditOutlined /> Edit
-          </button>
-
-          <button className="bg-red-500 text-white px-4 py-2 rounded-lg">
-            <DeleteOutlined /> Delete
-          </button>
-        </div> */}
       </div>
 
       <div className="grid grid-cols-2 gap-6">
 
         {/* Product Image */}
         <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
-
           <img
-            src="https://images.unsplash.com/photo-1511485977113-f34c92461ad9?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2070&q=80"
-            alt="product"
+            src={`/${product.image}`}
+            alt={product.title}
             className="w-full h-[350px] object-cover rounded-xl"
           />
-
         </div>
 
         {/* Product Info */}
         <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
 
           <h2 className="text-xl font-semibold text-[#1b263b] mb-2">
-          TITLE
+            {product.title}
           </h2>
 
           <p className="text-gray-600 mb-4">
-          DESCRIPTION
+            {product.description}
           </p>
 
           <div className="space-y-3">
@@ -57,28 +51,28 @@ const ProductDetails = ({ params }: { params: { id: string }}) => {
               <span className="font-semibold text-[#0d3b66]">
                 Price:
               </span>{" "}
-              ₹2000
+              ₹{product.price}
             </p>
 
             <p>
               <span className="font-semibold text-[#0d3b66]">
                 Discount:
               </span>{" "}
-             10%
+              {product.discount}%
             </p>
 
             <p>
               <span className="font-semibold text-[#0d3b66]">
                 Final Price:
               </span>{" "}
-              ₹1800
+              ₹{finalPrice}
             </p>
 
             <p>
               <span className="font-semibold text-[#0d3b66]">
                 Quantity:
               </span>{" "}
-           200
+              {product.quantity}
             </p>
 
           </div>
@@ -88,7 +82,6 @@ const ProductDetails = ({ params }: { params: { id: string }}) => {
       </div>
 
       {/* Inventory Section */}
-
       <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm mt-6">
 
         <h2 className="text-lg font-semibold text-[#0d3b66] mb-4">
@@ -102,7 +95,7 @@ const ProductDetails = ({ params }: { params: { id: string }}) => {
               Total Stock
             </p>
             <p className="text-xl font-bold">
-              200
+              {product.quantity}
             </p>
           </div>
 
@@ -111,7 +104,7 @@ const ProductDetails = ({ params }: { params: { id: string }}) => {
               Sold
             </p>
             <p className="text-xl font-bold">
-              12
+              {product.sold ?? 0}
             </p>
           </div>
 
@@ -120,7 +113,7 @@ const ProductDetails = ({ params }: { params: { id: string }}) => {
               Remaining
             </p>
             <p className="text-xl font-bold">
-            10
+              {product.quantity - (product.sold ?? 0)}
             </p>
           </div>
 
@@ -129,9 +122,7 @@ const ProductDetails = ({ params }: { params: { id: string }}) => {
       </div>
 
     </div>
-</>
   )
 }
 
 export default ProductDetails
-

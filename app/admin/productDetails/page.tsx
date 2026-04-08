@@ -1,12 +1,7 @@
-import ProductDetails from "@/components/admin/products/ProductDetails"
-
+import { redirect } from "next/navigation"
 
 const page = () => {
-  return (
-  <>
-  <ProductDetails />
-  </>
-  )
+  redirect("/admin/products")
 }
 
 export default page

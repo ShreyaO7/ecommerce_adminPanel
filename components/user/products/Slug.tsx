@@ -10,7 +10,7 @@ import fetcher from '@/app/lib/fetcher'
 
 const Slug = ({ params }: { params: { id: string }}) => {
   const { id } = params; // URL se ID nikaalna
-  const [selectedSize, setSelectedSize] = useState(null)
+  const [selectedSize, setSelectedSize] = useState<string | null>(null)
 
   // 1. Dynamic Data Fetching (Using SWR)
   const { data: product, error, isLoading } = useSWR(`/api/user/product/${id}`, fetcher);

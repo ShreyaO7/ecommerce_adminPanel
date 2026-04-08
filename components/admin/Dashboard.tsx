@@ -37,7 +37,7 @@ const Dashboard = () => {
     {
       title: 'ORDER ID',
       dataIndex: 'id',
-      render: (text) => <span className="font-bold text-[#0d3b66]">{text}</span>,
+      render: (text: string) => <span className="font-bold text-[#0d3b66]">{text}</span>,
     },
     {
       title: 'CUSTOMER',
@@ -46,7 +46,7 @@ const Dashboard = () => {
     {
       title: 'STATUS',
       dataIndex: 'status',
-      render: (status) => (
+      render: (status: string) => (
         <Tag 
           color={status === 'Completed' ? 'blue' : 'orange'} 
           className="rounded-full px-4 border-none font-medium"

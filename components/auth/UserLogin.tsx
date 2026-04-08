@@ -1,6 +1,7 @@
 
 'use client';
 
+import { LoginOutlined } from '@ant-design/icons';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
@@ -17,20 +18,23 @@ const UserLogin = () => {
       <div className="w-full max-w-[850px] min-h-[540px] bg-white dark:bg-zinc-800 flex flex-col md:flex-row shadow-2xl overflow-hidden md:rounded-sm">
         
         {/* Left Side: Brand Panel (Blue/Orange Gradient) */}
-        <div className="w-full md:w-2/5 bg-gradient-to-b from-blue-500 to-blue-600 dark:from-orange-500 dark:to-orange-600 p-10 flex flex-col justify-between text-white">
+        <div className="w-full md:w-2/5 bg-gradient-to-b from-blue-500 to-blue-400 dark:from-orange-400 dark:to-orange-500 p-10 flex flex-col justify-between text-white">
           <div>
             <h2 className="text-2xl font-bold mb-4">
-              {step === 1 ? "Login" : "Verify OTP"}
+                <span className="mr-2">
+                   <LoginOutlined /> 
+                </span>
+          Login
             </h2>
             <p className="text-blue-100 dark:text-orange-100 text-lg leading-relaxed">
-              {step === 1 
-                ? "Get access to your Orders, Wishlist and Recommendations" 
-                : "We have sent an 4-digit OTP to your mobile number."}
+              
+                 "Get access to your Orders, Wishlist and Recommendations" 
+              
             </p>
           </div>
           {/* Bottom Illustration Placeholder (Typical Myntra/Flipkart) */}
-          <div className="hidden md:block opacity-30 text-8xl self-center">
-            {step === 1 ? "🛍️" : "📱"}
+          <div className="hidden md:block opacity-70 text-8xl self-center">
+            { "🛍️" }
           </div>
         </div>
 
@@ -41,7 +45,7 @@ const UserLogin = () => {
            
               <div className="space-y-6">
                 <div className="relative border-b-2 border-zinc-200 dark:border-zinc-700 focus-within:border-blue-500 dark:focus-within:border-orange-500 transition-all py-1">
-                    <h3 className="text-[18px] font-semibold text-zinc-800 dark:text-white  mb-4">
+                    <h3 className="text-[18px] font-semibold text-zinc-800 dark:text-white  mb-3">
     Login via Phone Number
   </h3>
                   <div className="flex items-center gap-2">
@@ -56,17 +60,20 @@ const UserLogin = () => {
                       className="w-full bg-transparent outline-none py-1 text-[18px] "
                       placeholder="Enter Mobile Number"
                     />
+                 
                   </div>
+               
                 </div>
-
-                <p className="text-[12px] text-zinc-400">
+                         <p className="text-[12px] text-zinc-500">
                   By continuing, you agree to <span className="text-blue-600 dark:text-orange-400 text-[12px]">Terms of Use</span> and <span className="text-blue-600 dark:text-orange-400 text-[12px]  ">Privacy Policy</span>.
                 </p>
 
-                 <p className=' flex justify-center'> Or </p>
-                <div className="mt-8 pt-6 border-t border-zinc-100 dark:border-zinc-700 animate-in fade-in duration-500">
+             
+
+                 <p className=' flex justify-center items-center'> or </p>
+                <div className="">
   {/* Heading */}
-  <h3 className="text-[18px] font-semibold text-zinc-800 dark:text-white  mb-4">
+  <h3 className="text-[18px] font-semibold text-zinc-800 dark:text-white  mb-3">
     Login via Password
   </h3>
 
@@ -84,7 +91,7 @@ const UserLogin = () => {
 
                 <button
                onClick={() => router.push('/auth/verify-otp')}
-                  className="w-full py-3.5 bg-orange-500 hover:bg-blue-500 disabled:bg-orange-300 dark:disabled:bg-zinc-700 text-white font-bold rounded-sm shadow-md transition-all active:scale-[0.98]"
+                  className="w-full py-3.5 bg-zinc-100 border-1 rounded-md  hover:bg-blue-400 hover:text-white disabled:bg-orange-300 dark:disabled:bg-zinc-700 text-zinc-700  shadow-md transition-all active:scale-[0.98]"
                 >
                   CONTINUE
                 </button>
@@ -95,7 +102,7 @@ const UserLogin = () => {
 
           {/* Footer Branding */}
           <div className="mt-auto pt-6 text-center">
-             <Link href="/auth/signup" className="text-blue-600  dark:text-orange-400  shadow-sm px-10 py-3 border border-zinc-100 dark:border-zinc-700 w-full rounded-sm hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors"
+             <Link href="/auth/signup" className="text-zinc-700  dark:text-orange-400  shadow-md px-10 py-3 border border-zinc-100 dark:border-zinc-700 w-full rounded-sm hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors"
        
             >
               New to our platform? Create an account

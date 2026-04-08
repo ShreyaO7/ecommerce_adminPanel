@@ -25,7 +25,13 @@ import {
 const { Text } = Typography;
 const { Option } = Select;
 
-const CreateCouponModal = ({ visible, onCancel, onCreate }) => {
+interface CreateCouponModalProps {
+  visible: boolean;
+  onCancel: () => void;
+  onCreate: (values: Record<string, unknown>) => void;
+}
+
+const CreateCouponModal = ({ visible, onCancel, onCreate }: CreateCouponModalProps) => {
   const [form] = Form.useForm();
 
   const handleCreate = () => {

@@ -78,7 +78,7 @@ const MyntraWishlist = () => {
               </div>
 
               {/* MOVE TO BAG BUTTON (Myntra Signature) */}
-              <button className="w-full py-3 bg-white dark:bg-zinc-900 text-[#ff3f6c] dark:text-[#ff527b] font-bold text-sm border-t border-gray-100 dark:border-zinc-800 hover:bg-[#ff3f6c] hover:text-white dark:hover:bg-[#ff527b] dark:hover:text-white transition-colors duration-200 flex items-center justify-center gap-2">
+              <button className="w-full py-3 bg-white dark:bg-zinc-900 text-blue-500 dark:text-[#ff527b] font-bold text-sm border-t border-gray-100 dark:border-zinc-800 hover:bg-[#ff3f6c] hover:text-white dark:hover:bg-[#ff527b] dark:hover:text-white transition-colors duration-200 flex items-center justify-center gap-2">
                 <ShoppingOutlined className="text-lg" />
                 MOVE TO BAG
               </button>

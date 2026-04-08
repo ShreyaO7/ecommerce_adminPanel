@@ -55,7 +55,7 @@ const Notification = () => {
     : notifications.filter(item => item.type === activeTab);
 
   // Theme Helper
-  const getThemeClasses = (accent, isRead) => {
+  const getThemeClasses = (accent: string, isRead: boolean) => {
     if (isRead) return 'border-transparent opacity-70';
     if (accent === 'orange') return 'border-orange-500 bg-white dark:bg-zinc-800 shadow-sm';
     if (accent === 'blue') return 'border-blue-500 bg-white dark:bg-zinc-800 shadow-sm';
