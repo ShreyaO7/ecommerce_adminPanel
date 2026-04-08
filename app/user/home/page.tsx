@@ -5,13 +5,14 @@ function getAppBaseUrl() {
   const raw =
     process.env.SERVER?.trim() ||
     process.env.NEXT_PUBLIC_APP_URL?.trim() ||
-    "http://localhost:3000";
+    "https://ecommerce-admin-panel-jet.vercel.app";
   return raw.replace(/\/$/, "");
 }
 
 const HomeRouter = async () => {
   const base = getAppBaseUrl();
-  const productRes = await fetch(`${base}/api/user/product`, {
+  // const productRes = await fetch(`${base}/api/user/product`, {
+  const productRes = await fetch(`https://ecommerce-admin-panel-jet.vercel.app/api/user/product`, {
     cache: "no-store",
   });
   const products = productRes.ok ? await productRes.json() : { products: [] };
