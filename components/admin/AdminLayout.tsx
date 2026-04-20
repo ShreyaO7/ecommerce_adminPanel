@@ -31,6 +31,7 @@ import Link from 'next/link';
 import Logo from '../shared/Logo';
 import { usePathname, useRouter } from 'next/navigation';
 import ChildrenInterface from '@/interface/children.interface';
+import { signOut } from "next-auth/react";
 
 const { Sider, Header, Content } = Layout;
 
@@ -38,6 +39,10 @@ const AdminLayout: FC<ChildrenInterface> = ({ children }) => {
   const router = useRouter();
   const pathname = usePathname();
   const [collapsed, setCollapsed] = useState(false);
+
+  const logout = async () => {
+      await signOut({ callbackUrl: "/auth/login" });
+  };
 
   const toggleSidebar = () => setCollapsed(!collapsed);
 
@@ -174,9 +179,16 @@ const AdminLayout: FC<ChildrenInterface> = ({ children }) => {
 
                     <div className="h-[1px] bg-gray-100 mx-2 my-2"></div>
 
-                    <div className="flex items-center gap-3 px-4 py-3 text-[#ff7a00] hover:bg-[#fff3e6] rounded-xl cursor-pointer transition-all font-semibold">
+                    <div className="flex items-center gap-3 px-4 py-3 text-[#ff7a00] hover:bg-[#fff3e6] rounded-xl cursor-pointer transition-all font-semibold"
+                     onClick={logout}
+                    >
                       <LogoutOutlined className="text-lg" />
-                      <span className="text-[14px]">Log Out</span>
+                      <span className="text-[14px]">
+                    
+                        Log Out
+                       
+                   
+                        </span>
                     </div>
 
                   </div>

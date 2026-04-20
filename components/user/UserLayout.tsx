@@ -9,12 +9,10 @@ import { BellOutlined,  HeartOutlined,  SearchOutlined,  ShoppingCartOutlined} f
 import UserDropdown from "./UserProfile";
 import Input from "antd/es/input";
 import ThemeToggle from "../common/ThemeToggle";
-
+import { useSession } from "next-auth/react";
 
 
 const menus = [
-
-
     {
         label: <ShoppingCartOutlined />,
         href: "/user/add-to-cart",
@@ -38,13 +36,17 @@ const menus = [
 
 const UserLayout: FC<ChildrenInterface> = ({ children }) => {
     const [search, setSearch] = useState<string>('');
-
-
+    // yeh use krengy jb client side kon user logged h ye pta krna ho 
+    const session = useSession();
+    console.log("Session data:", session);
+    console.log("STATUS:", session.status);
+console.log("session data from client side :", session.data);
 
 
   return (
     <AntdRegistry>
-        <nav className="relative z-[1000] bg-white dark:bg-zinc-900 text-black dark:text-white shadow-lg sticky px-12 py-3 top-0 left-0 justify-between items-center flex ">
+      
+    <nav className="relative z-[1000] bg-white dark:bg-zinc-900 text-black dark:text-white shadow-lg sticky px-12 py-3 top-0 left-0 justify-between items-center flex ">
 <Logo />
 <div className=" flex items-center gap-3">
            <div className="w-full md:w-120">
@@ -69,6 +71,8 @@ const UserLayout: FC<ChildrenInterface> = ({ children }) => {
   
         </nav>
         <div className="h-[300]">{children}</div>
+     
+    
     </AntdRegistry>
   
   );

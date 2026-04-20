@@ -20,6 +20,7 @@ const Arrow = ({ type, onClick }: { type: 'next' | 'prev', onClick?: () => void 
 );
 
 const PublicProducts = ({ data }: { data: any }) => {
+    const router = useRouter()
   const [mounted, setMounted] = useState(false);
 
   // Ye sirf client side par chalega
@@ -32,7 +33,7 @@ const PublicProducts = ({ data }: { data: any }) => {
   }
   console.log('received data:', data);
 
-  const router = useRouter()
+
   // const { data, isLoading, error } = useSWR(`/api/user/product?page=1&limit=10`, fetcher);
 const productList = data?.products || data || [];
   // Loading State
@@ -76,8 +77,6 @@ const productList = data?.products || data || [];
           >
               {productList.slice(0, 5).map((item: any) => (
               <div key={item._id} className="px-2"
-               
-              
               > 
           
                 <div 

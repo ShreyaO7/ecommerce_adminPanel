@@ -7,7 +7,7 @@ Enterprizes for prouction level PJ
 5.auto scaling---> taaki traffic badhne pr server automatic generate ho aur traffic kam hone pr server automatic destroy ho jaye
 these points will be studying in ch-117 or after that
 
------------------------
+-------------------------------------------------
 multiple cheez scalable krni h toh ye 3 concepts use krte h:
 1.rate limiting
 2.caching 
@@ -22,5 +22,25 @@ so thses are the tools we use for keywords:
 
 
 
--------------------------------
+----------------------------------------------------
 SEO: for seo developer sirf 30% hi perform krta h seo baaki ka digital marketing k through hota h 
+
+--multile phase me SEO hota h:
+phase 1: me hum website k andr corrections krte h  jyse koi brand name ya content
+likh rha h toh wo google search me aaye (developer work) 
+phase 2 & 3: me hum ranking maintain krte h traffic k through (digital 
+marketing k through hota h kyoki ye code se ni hota h )
+
+
+PHASE 1: 
+1.jitne bhi public pages hote h usme (kyoki seo public pages ka hota h private ka ni)
+title, description, keywords define krte h 
+
+
+----------------------------------------------------
+Sessions & Middlewares
+centralized aproach hoti h routes ko protect krne ki -> middleware
+ 1.joh hum useSession() hook aur getServerSession() use krte h usse sirf data fetch krte h user k session k 
+ liye jisse konsa user logged in h pta chl jata h both server and client pe  
+ 2. But agar routes ko protect krna hota h toh centralized middleware banate h aur usme check krte h ki 
+ sesion created h ya ni agr ni h toh pehle login pe redirect karwayenge otherwise call next()

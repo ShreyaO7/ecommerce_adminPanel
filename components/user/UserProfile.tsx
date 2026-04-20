@@ -13,6 +13,7 @@ import {
   HomeOutlined
 } from '@ant-design/icons';
 import Link from 'next/link';
+import { signOut } from 'next-auth/react';
 
 const UserDropdown = ({ userName = "Shreya" }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -24,6 +25,10 @@ const UserDropdown = ({ userName = "Shreya" }) => {
     lightBlueBg: '#f0f5ff'
   };
 
+  const logout=async()=>{
+    await signOut();
+  }
+
   const menuItems = [
     { label: 'Home', icon: <HomeOutlined />, href: '/user/home'},
     { label: 'My Profile', icon: <UserOutlined />, href: '/user/profile'},
@@ -31,7 +36,12 @@ const UserDropdown = ({ userName = "Shreya" }) => {
     { label: 'Wishlist', icon: <HeartOutlined />, href: '/user/wishlist'},
     { label: 'Coupons', icon: <PercentageOutlined />, href: '#' },
     { label: 'Saved Cards', icon: <WalletOutlined />, href: '#' },
-    { label: 'Logout', icon: <LogoutOutlined />, href: '/auth/login', borderTop: true },
+  {
+  key: 'logout',
+  label: 'Logout',
+  icon: <LogoutOutlined />,
+  onClick: logout, 
+   borderTop: true }
   ];
 
   return (
@@ -76,22 +86,37 @@ const UserDropdown = ({ userName = "Shreya" }) => {
               <div className="h-1.5 w-1.5 rounded-full bg-[#ff7a00]"></div> {/* Orange Accent Dot */}
             </div>
             
-            {menuItems.map((item, index) => (
-              <Link
-                key={index}
-                href={item.href}
-                className={`flex items-center gap-4 px-4 py-3 hover:bg-[#f0f5ff] transition-colors group/item
-                  ${item.borderTop ? 'border-t border-gray-100 mt-2' : ''}`}
-              >
-                {/* Icon color shifts from Blue to Orange on hover */}
-                <span className="text-[#2874f0] group-hover/item:text-[#ff7a00] text-lg flex items-center transition-colors">
-                  {item.icon}
-                </span>
-                <span className="text-gray-700 group-hover/item:text-[#2874f0] text-sm font-medium transition-colors">
-                  {item.label}
-                </span>
-              </Link>
-            ))}
+         {menuItems.map((item, index) => (
+  item.href ? (
+    <Link
+      key={index}
+      href={item.href}
+      className={`flex items-center gap-4 px-4 py-3 hover:bg-[#f0f5ff] transition-colors group/item
+        ${item.borderTop ? 'border-t border-gray-100 mt-2' : ''}`}
+    >
+      <span className="text-[#2874f0] group-hover/item:text-[#ff7a00] text-lg flex items-center transition-colors">
+        {item.icon}
+      </span>
+      <span className="text-gray-700 group-hover/item:text-[#2874f0] text-sm font-medium transition-colors">
+        {item.label}
+      </span>
+    </Link>
+  ) : (
+    <div
+      key={index}
+      onClick={item.onClick}
+      className={`flex items-center gap-4 px-4 py-3 hover:bg-[#f0f5ff] cursor-pointer transition-colors group/item
+        ${item.borderTop ? 'border-t border-gray-100 mt-2' : ''}`}
+    >
+      <span className="text-[#2874f0] group-hover/item:text-[#ff7a00] text-lg flex items-center transition-colors">
+        {item.icon}
+      </span>
+      <span className="text-gray-700 group-hover/item:text-[#2874f0] text-sm font-medium transition-colors">
+        {item.label}
+      </span>
+    </div>
+  )
+))}
           </div>
           
           {/* Subtle Orange Bottom Bar for Theme consistency */}
